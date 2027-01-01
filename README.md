@@ -57,6 +57,8 @@ Both files are the published Agent-Merge cards with `dflash.target_layers` remap
 
 ## What we measured (and what we did not)
 
+Materials: `ml-code` / `ml-prose` are multilingual code and prose prompts (languages are not named; `-2` = the second prompt of that kind).
+
 | mode | ml-code | ml-code-2 | ml-prose | ml-prose-2 |
 |---|---:|---:|---:|---:|
 | greedy, ×trunk | ×2.21 (215/98 t/s, τ 4.69) | ×1.55 (151/98 t/s, τ 3.24) | ×1.08 (106/97 t/s, τ 2.07) | ×0.85 (83/97 t/s, τ 1.54) |

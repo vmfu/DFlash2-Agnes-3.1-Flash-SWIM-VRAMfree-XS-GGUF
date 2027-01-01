@@ -74,6 +74,7 @@ Materials: `ml-code` / `ml-prose` are multilingual (non-English) prompts, langua
 
 **Layer fingerprints** (F32 tensors, IsValorum MicroPlus vs our Qwen4-35B-A3B IQ2_S trunk): routers `ffn_gate_inp` — Agnes L0–19 ↔ Qwen L0–19 cos ≥ 0.9968; Agnes L16 = L20 = L24, L17 = L21 = L25 (cos 1.00000); L28 → Qwen L20 1.0000. SSM tensors (`ssm_a`, `dt_bias`, `conv1d`, shexp router) agree: cos 1.0000 on every checked pair. Routers differ from Qwen by ≤ 0.3 % (abliteration/tuning); the copies are exact.
 
+**Loop copies are interchangeable for the drafter:** the first tap read from the 1st, 2nd or 3rd copy of Qwen layer 19 (Agnes L19 / L23 / L27) gives τ 4.69 / 4.69 / 4.64 on the en-code cell (noise); shifting all taps by one loop (+8) is impossible — index 48 = n_layer has no layer-input tensor.
 **Lane:** trunk `…MicroPlus-V3-Abliterated-00001-of-00002.gguf` (sha `97edee7201119afa…`), n-gram table `Qwen4-35B-A3B-UD-IQ4_NL` (sha `419b93856e79a6f2…`, byte-identical to IsValorum's `ngram/…-IQ4_NL`), engine `patched` (b13724 line, attn_mix tap), `-ub 256`, ctx 32k, q4_0 KV, min_p 0.1, thinking off, 400 tokens per cell; speed 4 materials × 2 restarts, τ 12 materials × 1 restart (greedy τ is deterministic).
 
 </details>

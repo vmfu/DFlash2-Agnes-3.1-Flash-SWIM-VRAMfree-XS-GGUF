@@ -41,6 +41,7 @@ Have another Qwen4-35B-A3B drafter? Remap it in one line: `python remap_taps.py 
 | ★ DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF.gguf — Q2_KX layout | 154.1 | −60.2 % | 3.44 (−2.1 % vs reference, parity) |
 | reference — IQ4_NL layout (the published Agent-Merge recommendation) | 387.3 | — | 3.50 |
 | same drafter, stock Qwen4 taps (control, not released) | — | — | 1.42 |
+| candidate — FFN IQ2_XXS (imatrix), selectors Q2_K, attention/fc/conv IQ3_XXS (imatrix) | 115.7 | −70.1 % | 3.37 (−3.9 % vs reference, 0+/11− — **not at parity**; −1.8 % vs XS) |
 
 Both files are the published Agent-Merge cards with `dflash.target_layers` remapped; every tensor byte is the original. τ = accepted tokens per verification round incl. the bonus token; greedy, n_max 5, thinking off, 12 materials × 1 restart (greedy τ is deterministic).
 
@@ -66,6 +67,8 @@ Materials: `ml-code` / `ml-prose` are multilingual (non-English) prompts, langua
 
 - Reference card (IQ4_NL) on the same cells, greedy: 221 t/s on en-code (×2.26), τ 4.87.
 - Tap variants (IQ4_NL, greedy, 4 materials, τ en-code / ml-code / prose): stock `[20, 24, 28, 32, 36]` → 1.60 / 1.34 / 1.18; proportional `[24, 29, 34, 38, 43]` → 3.56 / 2.58 / 1.56; **exact `[20, 32, 36, 40, 44]` → 4.69 / 3.24 / 1.81**; exact with the first tap on the third copy → 4.64 / 3.26 / 1.81.
+- **SWIM map on this target** (base = XS Q2_KX, one group lowered at a time, 12 materials, Δτ vs XS): FFN IQ2_XXS (imatrix) −1.8 % (2+/10−); FFN IQ2_XS (imatrix) −1.2 % (4+/7−); selectors Q2_K −1.4 % (2+/7−); attention IQ3_XXS (imatrix) −0.2 % (7+/5−); fc IQ3_XXS (imatrix) 0.3 % (7+/4−); conv IQ3_XXS (imatrix) −0.1 % (5+/6−) — parity each.
+- **Combination** (all of the above: 115.7 MiB = −24.9 % vs XS, −70.1 % vs the reference): −1.8 % vs XS (3+/7−) but **−3.9 % vs the reference (0+/11−) — outside the 3 % band with a one-sign trend**, so it is published as a measured candidate, not recommended; XS stays Q2_KX.
 - **SWIM stop-rule on this target:** XS vs reference over 12 materials: Δτ −2.1 % (3+/8−), decode −0.5 % (6+/6−) — parity; agents (tool calls, greedy, once): τ 4.282 vs 4.227 (+1.31 %); lossless (greedy, draft + target vs target alone): 5 near-ties, 1 early divergence for both cards, with identical prefix lengths — the engine's on a quantized target, not the card's. Level: 60.2 % ≥ 40 % → **XS**.
 - Fine print: the XS layout runs 2.1 % below the reference on these materials with a 3+/8− split — inside the 3 % band with signs on both sides; take the reference if you want that margin back (+233 MiB).
 - Not measured: a non-abliterated trunk tier (we used IsValorum MicroPlus V3 Abliterated), thinking-on long sessions, other GPUs; the sensitivity-map and imatrix steps of SWIM were not re-run on Agnes — the two layouts are inherited from the Agent-Merge release and only their parity was measured here.
@@ -75,6 +78,7 @@ Materials: `ml-code` / `ml-prose` are multilingual (non-English) prompts, langua
 **Layer fingerprints** (F32 tensors, IsValorum MicroPlus vs our Qwen4-35B-A3B IQ2_S trunk): routers `ffn_gate_inp` — Agnes L0–19 ↔ Qwen L0–19 cos ≥ 0.9968; Agnes L16 = L20 = L24, L17 = L21 = L25 (cos 1.00000); L28 → Qwen L20 1.0000. SSM tensors (`ssm_a`, `dt_bias`, `conv1d`, shexp router) agree: cos 1.0000 on every checked pair. Routers differ from Qwen by ≤ 0.3 % (abliteration/tuning); the copies are exact.
 
 **Loop copies are interchangeable for the drafter:** the first tap read from the 1st, 2nd or 3rd copy of Qwen layer 19 (Agnes L19 / L23 / L27) gives τ 4.69 / 4.69 / 4.64 on the en-code cell (noise); shifting all taps by one loop (+8) is impossible — index 48 = n_layer has no layer-input tensor.
+**Importance matrix (SWIM):** `U.dat` — 48 tensors, 317969 accumulations, sha `c7cfea1c3073807b…`; published as `DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-imatrix-onpolicy.dat`; collected on-policy by the XS card on this lane (24 profile requests + two 12.8k-token contexts, thinking off), engine b13005-imatrix2 with `LLAMA_Q4EXP_TAP=mixed` (autosave `LLAMA_IMATRIX_SAVE_EVERY`); cards quantized with `llama-quantize --pure --tensor-type` from the BF16 source with the remapped taps.
 **Lane:** trunk `…MicroPlus-V3-Abliterated-00001-of-00002.gguf` (sha `97edee7201119afa…`), n-gram table `Qwen4-35B-A3B-UD-IQ4_NL` (sha `419b93856e79a6f2…`, byte-identical to IsValorum's `ngram/…-IQ4_NL`), engine `patched` (b13724 line, attn_mix tap), `-ub 256`, ctx 32k, q4_0 KV, min_p 0.1, thinking off, 400 tokens per cell; speed 4 materials × 2 restarts, τ 12 materials × 1 restart (greedy τ is deterministic).
 
 </details>
@@ -85,6 +89,7 @@ Materials: `ml-code` / `ml-prose` are multilingual (non-English) prompts, langua
 |---|---:|---|
 | DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF.gguf | 172,541,984 | `767d3e36707a2cc989414e0499d8ae4ed8dde1cf45194f3516d0d64f630de58e` |
 | DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-reference-GGUF.gguf | 417,116,192 | `48811be4f0e9fb665d5bde748afc39346e18656791d94e91eb7210b981a85bbb` |
+| DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-candidate-combo-GGUF.gguf | 132,228,704 | `f5e5c88c4cd56b06823647e3c7cd735722275e0a8117088eaea8bd1ad3c77e54` |
 
 Source: the published Agent-Merge cards (`ARRANCORE/DFlash2-Qwen4-35B-A3B-Agent-Merge`, Q2_KX sha `18db7074ff30abf8…`, IQ4_NL sha `96ba1d58a15300b1…`) with `dflash.target_layers` changed by `remap_taps.py` (reproduces both files byte for byte). Code, measurements: [github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF](https://github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF).
 

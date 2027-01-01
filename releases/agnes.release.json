@@ -22,6 +22,13 @@
    "sha256": "48811be4f0e9fb665d5bde748afc39346e18656791d94e91eb7210b981a85bbb",
    "size": 417116192,
    "message": "Reference layout: Agent-Merge IQ4_NL with dflash.target_layers remapped to [20, 32, 36, 40, 44]"
+  },
+  {
+   "file": "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-candidate-combo-GGUF.gguf",
+   "local": "G:/LLM/ARRANCORE/_agnes/cards/AG-C1.gguf",
+   "sha256": "f5e5c88c4cd56b06823647e3c7cd735722275e0a8117088eaea8bd1ad3c77e54",
+   "size": 132228704,
+   "message": "Measured candidate (not recommended): FFN IQ2_XXS(U), selectors Q2_K, attention/fc/conv IQ3_XXS(U), 115.7 MiB = -70.1 % vs the reference, tau −3.9 % (0+/11−) vs reference — outside the 3 % band"
   }
  ],
  "files": [
@@ -29,6 +36,11 @@
    "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\CHANGELOG.md",
    "dst": "CHANGELOG.md",
    "message": "Add CHANGELOG.md"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-imatrix-onpolicy.dat",
+   "dst": "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-imatrix-onpolicy.dat",
+   "message": "Add DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-imatrix-onpolicy.dat"
   },
   {
    "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\LICENSE",
@@ -46,9 +58,19 @@
    "message": "Add README.md"
   },
   {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\card\\cover.svg",
+   "dst": "card/cover.svg",
+   "message": "Add card/cover.svg"
+  },
+  {
    "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\card\\measurements.json",
    "dst": "card/measurements.json",
    "message": "Add card/measurements.json"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\cover.png",
+   "dst": "cover.png",
+   "message": "Add cover.png"
   },
   {
    "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\diagrams\\speed.svg",
@@ -80,10 +102,14 @@
   "diagrams/taps.svg",
   "github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF",
   "dflash.target_layers",
+  "cover.png",
+  "candidate-combo-GGUF.gguf",
   "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF.gguf",
   "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-reference-GGUF.gguf",
+  "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-candidate-combo-GGUF.gguf",
   "767d3e36707a2cc9",
-  "48811be4f0e9fb66"
+  "48811be4f0e9fb66",
+  "f5e5c88c4cd56b06"
  ],
  "tags": [
   "speculative-decoding",

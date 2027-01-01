@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="372" viewBox="0 0 880 372" role="img">
 <rect width="880" height="372" fill="#ffffff"/>
 <text x="24" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#1f2933">Speed-up vs trunk alone (Agnes 3.1 Flash MicroPlus + SWIM-XS draft, 2 restarts)</text>
-<text x="24" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-code</text>
+<text x="24" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · en-code</text>
 <rect x="220" y="60" width="229" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="56" x2="324" y2="84" stroke="#9aa5b1" stroke-width="1"/>
 <text x="455" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×2.21 (215 t/s vs 98, τ 4.69)</text>
-<text x="24" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-code-2</text>
-<rect x="220" y="94" width="160" height="20" rx="3" fill="#2f855a"/>
+<text x="24" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · en-prose</text>
+<rect x="220" y="94" width="112" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="90" x2="324" y2="118" stroke="#9aa5b1" stroke-width="1"/>
-<text x="386" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.55 (151 t/s vs 98, τ 3.24)</text>
-<text x="24" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-prose</text>
-<rect x="220" y="128" width="112" height="20" rx="3" fill="#2f855a"/>
+<text x="338" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.08 (106 t/s vs 97, τ 2.07)</text>
+<text x="24" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-code</text>
+<rect x="220" y="128" width="160" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="124" x2="324" y2="152" stroke="#9aa5b1" stroke-width="1"/>
-<text x="338" y="143" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.08 (106 t/s vs 97, τ 2.07)</text>
-<text x="24" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-prose-2</text>
+<text x="386" y="143" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.55 (151 t/s vs 98, τ 3.24)</text>
+<text x="24" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">greedy · ml-prose</text>
 <rect x="220" y="162" width="88" height="20" rx="3" fill="#c53030"/>
 <line x1="324" y1="158" x2="324" y2="186" stroke="#9aa5b1" stroke-width="1"/>
 <text x="314" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×0.85 (83 t/s vs 97, τ 1.54)</text>
-<text x="24" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-code</text>
+<text x="24" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · en-code</text>
 <rect x="220" y="196" width="219" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="192" x2="324" y2="220" stroke="#9aa5b1" stroke-width="1"/>
 <text x="445" y="211" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×2.12 (207 t/s vs 98, τ 4.65)</text>
-<text x="24" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-code-2</text>
-<rect x="220" y="230" width="154" height="20" rx="3" fill="#2f855a"/>
+<text x="24" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · en-prose</text>
+<rect x="220" y="230" width="112" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="226" x2="324" y2="254" stroke="#9aa5b1" stroke-width="1"/>
-<text x="380" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.49 (144 t/s vs 97, τ 2.90)</text>
-<text x="24" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-prose</text>
-<rect x="220" y="264" width="112" height="20" rx="3" fill="#2f855a"/>
+<text x="338" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.08 (105 t/s vs 97, τ 2.02)</text>
+<text x="24" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-code</text>
+<rect x="220" y="264" width="154" height="20" rx="3" fill="#2f855a"/>
 <line x1="324" y1="260" x2="324" y2="288" stroke="#9aa5b1" stroke-width="1"/>
-<text x="338" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.08 (105 t/s vs 97, τ 2.02)</text>
-<text x="24" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-prose-2</text>
+<text x="380" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×1.49 (144 t/s vs 97, τ 2.90)</text>
+<text x="24" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2933">contract · ml-prose</text>
 <rect x="220" y="298" width="89" height="20" rx="3" fill="#c53030"/>
 <line x1="324" y1="294" x2="324" y2="322" stroke="#9aa5b1" stroke-width="1"/>
 <text x="315" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">×0.86 (84 t/s vs 97, τ 1.55)</text>
-<text x="24" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">ml = multilingual material (languages not named) · thin line = 1.0 (trunk alone) · bars capped at 2.5×.</text>
+<text x="24" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa5b1">ml = multilingual (non-English) prompt, language not named · thin line = 1.0 (trunk alone) · bars capped at 2.5×.</text>
 </svg>

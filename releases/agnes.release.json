@@ -1,0 +1,100 @@
+{
+ "repo": "ARRANCORE/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF",
+ "owner": "ARRANCORE",
+ "stem": "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-",
+ "stage_dir": "G:\\LLM\\ARRANCORE\\_agnes\\stage-pub\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF",
+ "base_model": "Agnes-AI/Agnes-3.1-Flash",
+ "base_model_relation": "drafter",
+ "license": "apache-2.0",
+ "license_name": "apache-2.0",
+ "github": "https://github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF",
+ "cards": [
+  {
+   "file": "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF.gguf",
+   "local": "G:\\LLM\\ARRANCORE\\_agnes\\cards\\AM-taps-D.gguf",
+   "sha256": "767d3e36707a2cc989414e0499d8ae4ed8dde1cf45194f3516d0d64f630de58e",
+   "size": 172541984,
+   "message": "SWIM-XS (recommended): Agent-Merge Q2_KX layout, dflash.target_layers remapped to [20, 32, 36, 40, 44], −60.2 % drafter VRAM at parity with the reference"
+  },
+  {
+   "file": "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-reference-GGUF.gguf",
+   "local": "G:\\LLM\\ARRANCORE\\_agnes\\cards\\B4-taps-D.gguf",
+   "sha256": "48811be4f0e9fb665d5bde748afc39346e18656791d94e91eb7210b981a85bbb",
+   "size": 417116192,
+   "message": "Reference layout: Agent-Merge IQ4_NL with dflash.target_layers remapped to [20, 32, 36, 40, 44]"
+  }
+ ],
+ "files": [
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\CHANGELOG.md",
+   "dst": "CHANGELOG.md",
+   "message": "Add CHANGELOG.md"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\LICENSE",
+   "dst": "LICENSE",
+   "message": "Add LICENSE"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\NOTICE.txt",
+   "dst": "NOTICE.txt",
+   "message": "Add NOTICE.txt"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\README.md",
+   "dst": "README.md",
+   "message": "Add README.md"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\card\\measurements.json",
+   "dst": "card/measurements.json",
+   "message": "Add card/measurements.json"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\diagrams\\speed.svg",
+   "dst": "diagrams/speed.svg",
+   "message": "Add diagrams/speed.svg"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\diagrams\\taps.svg",
+   "dst": "diagrams/taps.svg",
+   "message": "Add diagrams/taps.svg"
+  },
+  {
+   "src": "G:\\LLM\\ARRANCORE\\_agnes\\stage\\DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF\\remap_taps.py",
+   "dst": "remap_taps.py",
+   "message": "Add remap_taps.py"
+  }
+ ],
+ "needles": [
+  "Quick start",
+  "Pick a card",
+  "Why it works",
+  "What we measured",
+  "Methodology and evidence",
+  "Files and SHA-256",
+  "License",
+  "Agnes-AI/Agnes-3.1-Flash",
+  "remap_taps.py",
+  "diagrams/speed.svg",
+  "diagrams/taps.svg",
+  "github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF",
+  "dflash.target_layers",
+  "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF.gguf",
+  "DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-reference-GGUF.gguf",
+  "767d3e36707a2cc9",
+  "48811be4f0e9fb66"
+ ],
+ "tags": [
+  "speculative-decoding",
+  "dflash2",
+  "drafter",
+  "draft-model",
+  "agnes-3.1-flash",
+  "qwen4",
+  "llama.cpp",
+  "swim",
+  "vramfree",
+  "gguf"
+ ]
+}

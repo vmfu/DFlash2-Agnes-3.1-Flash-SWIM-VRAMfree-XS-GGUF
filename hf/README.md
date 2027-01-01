@@ -15,7 +15,9 @@ tags: [speculative-decoding, dflash2, drafter, draft-model, agnes-3.1-flash, qwe
 [![Code](https://img.shields.io/badge/build%20code-GitHub-black)](https://github.com/vmfu/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF)
 [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FARRANCORE%2FDFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF&query=%24.downloads&label=downloads&color=yellow)](https://huggingface.co/ARRANCORE/DFlash2-Agnes-3.1-Flash-SWIM-VRAMfree-XS-GGUF?tab=downloads)
 
-The Qwen4-35B-A3B DFlash2 drafter ("Agent-Merge") for `Agnes-AI/Agnes-3.1-Flash`, measured on this target by the FreeVRAM SWIM method: **154 MiB instead of 387 (−60.2 %)** at strict parity with the reference layout (12 paired materials: Δτ −2.1 %, 3+/8−; agent tool-call trajectories +1.31 %; lossless identical to the reference) — ≈ 10k f16 context tokens on this target. And it is the **first drafter that works on Agnes at all**: Agnes 3.1 Flash **is Qwen4-35B-A3B with layers 16–19 repeated three times** (every copied router and SSM tensor identical, cos 1.0000; the n-gram table is byte-identical), so the Qwen4-35B-A3B drafter transfers — **once its five tap indices point at the original layers**: `[20, 24, 28, 32, 36]` → `[20, 32, 36, 40, 44]`. Stock indices leave it blind (τ 1.60 on code); remapped, **×2.21 en-code / ×1.55 ru-code, prose at parity** (greedy, 2 restarts × 4 materials, RTX 4070 Ti SUPER, MicroPlus trunk).
+<img src="cover.png" alt="Cover slide: −60.2 % drafter VRAM at parity (SWIM-XS), x2.21 on code, Agnes = Qwen4-35B-A3B with layers 16–19 repeated, quick-start command" width="100%">
+
+The Qwen4-35B-A3B DFlash2 drafter ("Agent-Merge") for `Agnes-AI/Agnes-3.1-Flash`, measured on this target by the FreeVRAM SWIM method: **154 MiB instead of 387 (−60.2 %)** at strict parity with the reference layout (12 paired materials: Δτ −2.1 %, 3+/8−; agent tool-call trajectories +1.31 %; lossless identical to the reference) — ≈ 10k f16 context tokens on this target. And it is the **first drafter that works on Agnes at all**: Agnes 3.1 Flash **is Qwen4-35B-A3B with layers 16–19 repeated three times** (every copied router and SSM tensor identical, cos 1.0000; the n-gram table is byte-identical), so the Qwen4-35B-A3B drafter transfers — **once its five tap indices point at the original layers**: `[20, 24, 28, 32, 36]` → `[20, 32, 36, 40, 44]`. Stock indices leave it blind (τ 1.60 on code); remapped, **×2.21 ml-code / ×1.55 ml-code-2, prose at parity** (greedy, 2 restarts × 4 materials, RTX 4070 Ti SUPER, MicroPlus trunk).
 
 ## Quick start
 
@@ -55,13 +57,13 @@ Both files are the published Agent-Merge cards with `dflash.target_layers` remap
 
 ## What we measured (and what we did not)
 
-| mode | en-code | ru-code | en-prose | ru-prose |
+| mode | ml-code | ml-code-2 | ml-prose | ml-prose-2 |
 |---|---:|---:|---:|---:|
 | greedy, ×trunk | ×2.21 (215/98 t/s, τ 4.69) | ×1.55 (151/98 t/s, τ 3.24) | ×1.08 (106/97 t/s, τ 2.07) | ×0.85 (83/97 t/s, τ 1.54) |
 | T 1.0 contract, ×trunk | ×2.12 (207/98 t/s, τ 4.65) | ×1.49 (144/97 t/s, τ 2.90) | ×1.08 (105/97 t/s, τ 2.02) | ×0.86 (84/97 t/s, τ 1.55) |
 
-- Reference card (IQ4_NL) on the same cells, greedy: 221 t/s on en-code (×2.26), τ 4.87.
-- Tap variants (IQ4_NL, greedy, 4 materials, τ en-code / ru-code / prose): stock `[20, 24, 28, 32, 36]` → 1.60 / 1.34 / 1.18; proportional `[24, 29, 34, 38, 43]` → 3.56 / 2.58 / 1.56; **exact `[20, 32, 36, 40, 44]` → 4.69 / 3.24 / 1.81**; exact with the first tap on the third copy → 4.64 / 3.26 / 1.81.
+- Reference card (IQ4_NL) on the same cells, greedy: 221 t/s on ml-code (×2.26), τ 4.87.
+- Tap variants (IQ4_NL, greedy, 4 materials, τ ml-code / ml-code-2 / prose): stock `[20, 24, 28, 32, 36]` → 1.60 / 1.34 / 1.18; proportional `[24, 29, 34, 38, 43]` → 3.56 / 2.58 / 1.56; **exact `[20, 32, 36, 40, 44]` → 4.69 / 3.24 / 1.81**; exact with the first tap on the third copy → 4.64 / 3.26 / 1.81.
 - **SWIM stop-rule on this target:** XS vs reference over 12 materials: Δτ −2.1 % (3+/8−), decode −0.5 % (6+/6−) — parity; agents (tool calls, greedy, once): τ 4.282 vs 4.227 (+1.31 %); lossless (greedy, draft + target vs target alone): 5 near-ties, 1 early divergence for both cards, with identical prefix lengths — the engine's on a quantized target, not the card's. Level: 60.2 % ≥ 40 % → **XS**.
 - Fine print: the XS layout runs 2.1 % below the reference on these materials with a 3+/8− split — inside the 3 % band with signs on both sides; take the reference if you want that margin back (+233 MiB).
 - Not measured: a non-abliterated trunk tier (we used IsValorum MicroPlus V3 Abliterated), thinking-on long sessions, other GPUs; the sensitivity-map and imatrix steps of SWIM were not re-run on Agnes — the two layouts are inherited from the Agent-Merge release and only their parity was measured here.
